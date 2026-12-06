@@ -31,7 +31,7 @@ export default function EditProjectPage() {
 
   const fetchProject = async (token) => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/projects/${id}`, {
+      const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/projects/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const p = res.data;
@@ -64,7 +64,7 @@ export default function EditProjectPage() {
     try {
       const token = localStorage.getItem('token');
 
-      const mlRes = await axios.post('http://localhost:8000/predict', {
+      const mlRes = await axios.post(process.env.NEXT_PUBLIC_ML_URL + '/predict', {
         Project_Type: formData.projectType,
         Team_Size: Number(formData.teamSize),
         Estimated_Timeline_Months: Number(formData.estimatedTimelineMonths),
@@ -78,7 +78,7 @@ export default function EditProjectPage() {
 
       const { riskLevel, riskReason } = mlRes.data;
 
-      await axios.put(`http://localhost:5000/api/projects/${id}`, {
+      await axios.put(`${process.env.NEXT_PUBLIC_API_URL}/api/projects/${id}`, {
         ...formData,
         teamSize: Number(formData.teamSize),
         estimatedTimelineMonths: Number(formData.estimatedTimelineMonths),

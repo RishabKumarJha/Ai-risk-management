@@ -30,10 +30,10 @@ export default function ViewProjectPage() {
     const fetchData = async (token) => {
     try {
       const [projectRes, allRes] = await Promise.all([
-        axios.get(`http://localhost:5000/api/projects/${id}`, {
+        axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/projects/${id}`, {
           headers: { Authorization: `Bearer ${token}` }
         }),
-        axios.get('http://localhost:5000/api/projects', {
+        axios.get(process.env.NEXT_PUBLIC_API_URL + '/api/projects', {
           headers: { Authorization: `Bearer ${token}` }
         })
       ]);
@@ -51,7 +51,7 @@ export default function ViewProjectPage() {
     setLoadingSuggestions(true);
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.post('http://localhost:5000/api/suggestions/generate', {
+      const res = await axios.post(process.env.NEXT_PUBLIC_API_URL + '/api/suggestions/generate', {
         projectName: project.projectName,
         projectType: project.projectType,
         teamSize: project.teamSize,

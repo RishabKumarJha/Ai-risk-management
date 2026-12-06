@@ -20,7 +20,7 @@ export default function DashboardPage() {
 
   const fetchProjects = async (token) => {
     try {
-      const res = await axios.get('http://localhost:5000/api/projects', {
+      const res = await axios.get(process.env.NEXT_PUBLIC_API_URL + '/api/projects', {
         headers: { Authorization: `Bearer ${token}` }
       });
       setProjects(res.data);
@@ -43,7 +43,7 @@ export default function DashboardPage() {
     if (!confirm('Are you sure you want to delete this project?')) return;
     try {
       const token = localStorage.getItem('token');
-      await axios.delete(`http://localhost:5000/api/projects/${id}`, {
+      await axios.delete(`${process.env.NEXT_PUBLIC_API_URL}/api/projects/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Project deleted!');

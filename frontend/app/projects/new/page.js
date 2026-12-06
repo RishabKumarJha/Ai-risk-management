@@ -129,7 +129,7 @@ export default function NewProjectPage() {
     try {
       const token = localStorage.getItem('token');
 
-      const mlRes = await axios.post('http://localhost:8000/predict', {
+      const mlRes = await axios.post(process.env.NEXT_PUBLIC_ML_URL + '/predict', {
         Project_Type: formData.projectType,
         Team_Size: Number(formData.teamSize),
         Estimated_Timeline_Months: Number(formData.estimatedTimelineMonths),
@@ -141,7 +141,7 @@ export default function NewProjectPage() {
         Project_Manager_Experience: formData.projectManagerExperience,
       });
 
-      const groqRes = await axios.post('http://localhost:5000/api/gemini/predict', {
+      const groqRes = await axios.post(process.env.NEXT_PUBLIC_API_URL + '/api/gemini/predict', {
         ...formData,
         teamSize: Number(formData.teamSize),
         estimatedTimelineMonths: Number(formData.estimatedTimelineMonths),
@@ -165,7 +165,7 @@ export default function NewProjectPage() {
   const handleSave = async (result) => {
     try {
       const token = localStorage.getItem('token');
-      await axios.post('http://localhost:5000/api/projects', {
+      await axios.post(process.env.NEXT_PUBLIC_API_URL + '/api/projects', {
         ...formData,
         teamSize: Number(formData.teamSize),
         estimatedTimelineMonths: Number(formData.estimatedTimelineMonths),
