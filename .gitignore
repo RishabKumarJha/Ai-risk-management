@@ -27,5 +27,3 @@ Thumbs.db
 *.log
 npm-debug.log*
 
-# Dataset (too large)
-ml-server/project_risk_raw_dataset.csv
